@@ -714,6 +714,7 @@ EXTERNAL
 #include "libecoff.h"
 #undef obj_symbols
 #include "elf-bfd.h"
+#include "elf32-atariprg.h"
 
 #ifndef EXIT_FAILURE
 #define EXIT_FAILURE 1
@@ -814,6 +815,11 @@ const char *const bfd_errmsgs[] =
   N_("error reading %s: %s"),
   N_("#<invalid error code>")
 };
+
+#if !defined(THREAD_LOCAL) || defined(__MINT__)
+#undef THREAD_LOCAL
+#define THREAD_LOCAL
+#endif
 
 static THREAD_LOCAL bfd_error_type bfd_error;
 static THREAD_LOCAL char *_bfd_error_buf;
@@ -1965,6 +1971,8 @@ bfd_init (void)
   _bfd_clear_error_data ();
   _bfd_error_internal = error_handler_fprintf;
   _bfd_assert_handler = _bfd_default_assert_handler;
+
+  bfd_elf32_atariprg_init ();
 
   return BFD_INIT_MAGIC;
 }

@@ -22,7 +22,7 @@
 
 /* See common-inferior.h.  */
 
-bool startup_with_shell = true;
+bool startup_with_shell = false;
 
 /* Escape characters in ARG and return an updated string.  The string
    SPECIAL contains the set of characters that must be escaped.  SPECIAL

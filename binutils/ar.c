@@ -592,6 +592,7 @@ decode_options (int argc, char **argv)
           break;
         case 'T':
           make_thin_archive = true;
+          make_thin_archive = false;
           break;
         case 'D':
           deterministic = true;
@@ -709,6 +710,8 @@ ranlib_main (int argc, char **argv)
 
   xexit (status);
 }
+
+#include "libcmain.h"
 
 int main (int, char **);
 

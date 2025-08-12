@@ -43,6 +43,7 @@
 #include "libiberty.h"
 #include "safe-ctype.h"
 #include "filenames.h"
+#include "elf32-atariprg.h"
 
 char * program_name = "elfedit";
 static long archive_file_offset;
@@ -736,6 +737,14 @@ static int
 check_file (const char *file_name, struct stat *statbuf_p)
 {
   struct stat statbuf;
+  int f, t;
+  t = -1;
+  f = open (file_name, O_RDONLY | O_BINARY);
+  if (f != 0)
+    {
+      t = isatty (f);
+      close (f);
+    }
 
   if (statbuf_p == NULL)
     statbuf_p = &statbuf;
@@ -764,13 +773,30 @@ check_file (const char *file_name, struct stat *statbuf_p)
     }
 #endif
 
-  if (! S_ISREG (statbuf_p->st_mode))
+  if (! S_ISREG (statbuf_p->st_mode) || t > 0)
     {
+#ifdef _WIN32
+      /* libtool passes /dev/null and checks for /dev/null in the output */
+      if (stricmp (file_name, "nul") == 0)
+        file_name = "/dev/null";
+#endif
       error (_("'%s' is not an ordinary file\n"), file_name);
       return 1;
     }
 
   return 0;
+}
+
+static bool
+atariprg_get_extra_header_info (FILE *file, size_t *sizeof_extra_headerp)
+{
+  unsigned char rest_of_header[sizeof(PRG_HEADER)];
+  
+  if (fread (&rest_of_header[SARMAG], sizeof(PRG_HEADER) - SARMAG, 1, file) != 1)
+    return false;
+  /* Size of extra header before ELF header in segment.  */
+  *sizeof_extra_headerp = rest_of_header[21];
+  return true;
 }
 
 static int
@@ -804,7 +830,22 @@ process_file (const char *file_name)
     ret = process_archive (file_name, file, true);
   else
     {
-      rewind (file);
+      if (armag[0] == 0x60 && armag[1] == 0x1a)
+	{
+	  /* This is a PRG/ELF executable with extra header.  */
+	  size_t sizeof_extra_header;
+	  
+	  if (atariprg_get_extra_header_info(file, &sizeof_extra_header) == false ||
+	    fseek(file, sizeof_extra_header, SEEK_SET) != 0)
+	  {
+	  	fclose(file);
+	    return 1;
+	  }
+	}
+      else
+	{
+	  rewind (file);
+	}
       archive_file_size = archive_file_offset = 0;
       ret = process_object (file_name, file);
 #ifdef HAVE_MMAP
@@ -878,6 +919,10 @@ elf_machine (const char *mach)
     return EM_X86_64;
   if (strcasecmp (mach, "x86-64") == 0)
     return EM_X86_64;
+  if (strcasecmp (mach, "m68k") == 0)
+    return EM_68K;
+  if (strcasecmp (mach, "coldfire") == 0)
+    return EM_COLDFIRE;
   if (strcasecmp (mach, "none") == 0)
     return EM_NONE;
 
@@ -956,9 +1001,9 @@ usage (FILE *stream, int exit_status)
   fprintf (stream, _(" Update the ELF header of ELF files\n"));
   fprintf (stream, _(" The options are:\n"));
   fprintf (stream, _("\
-  --input-mach [none|i386|iamcu|l1om|k1om|x86_64]\n\
+  --input-mach [none|i386|iamcu|l1om|k1om|x86_64|m68k|coldfire]\n\
                               Set input machine type\n\
-  --output-mach [none|i386|iamcu|l1om|k1om|x86_64]\n\
+  --output-mach [none|i386|iamcu|l1om|k1om|x86_64|m68k|coldfire]\n\
                               Set output machine type\n\
   --input-type [none|rel|exec|dyn]\n\
                               Set input file type\n\
@@ -988,6 +1033,8 @@ usage (FILE *stream, int exit_status)
   free (osabi);
   exit (exit_status);
 }
+
+#include "libcmain.h"
 
 int
 main (int argc, char ** argv)
