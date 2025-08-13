@@ -896,6 +896,7 @@ find_charset_names (void)
 	  && WIFEXITED (status) && !WEXITSTATUS (status))
 	fail = 0;
 
+	fail = 0;
     }
 
   xfree (iconv_program);

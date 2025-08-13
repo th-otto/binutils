@@ -39,6 +39,7 @@
 "855", \
 "856", \
 "857", \
+"858", \
 "860", \
 "861", \
 "862", \
@@ -71,6 +72,7 @@
 "ARABIC", \
 "ARABIC7", \
 "ARMSCII-8", \
+"ARMSCII8", \
 "ASCII", \
 "ASMO-708", \
 "ASMO_449", \
@@ -110,6 +112,11 @@
 "CP437", \
 "CP500", \
 "CP737", \
+"CP770", \
+"CP771", \
+"CP772", \
+"CP773", \
+"CP774", \
 "CP775", \
 "CP803", \
 "CP813", \
@@ -120,6 +127,7 @@
 "CP855", \
 "CP856", \
 "CP857", \
+"CP858", \
 "CP860", \
 "CP861", \
 "CP862", \
@@ -426,6 +434,7 @@
 "CSPC8CODEPAGE437", \
 "CSPC775BALTIC", \
 "CSPC850MULTILINGUAL", \
+"CSPC858MULTILINGUAL", \
 "CSPC862LATINHEBREW", \
 "CSPCP852", \
 "CSSHIFTJIS", \
@@ -657,6 +666,7 @@
 "IBM855", \
 "IBM856", \
 "IBM857", \
+"IBM858", \
 "IBM860", \
 "IBM861", \
 "IBM862", \
@@ -994,6 +1004,7 @@
 "LATIN6", \
 "LATIN7", \
 "LATIN8", \
+"LATIN9", \
 "LATIN10", \
 "LATINGREEK", \
 "LATINGREEK1", \
@@ -1116,6 +1127,7 @@
 "SEN_850200_B", \
 "SEN_850200_C", \
 "SHIFT-JIS", \
+"SHIFTJISX0213", \
 "SHIFT_JIS", \
 "SHIFT_JISX0213", \
 "SJIS-OPEN", \
@@ -1156,6 +1168,7 @@
 "UNICODELITTLE", \
 "US-ASCII", \
 "US", \
+"UTF-7-IMAP", \
 "UTF-7", \
 "UTF-8", \
 "UTF-16", \
