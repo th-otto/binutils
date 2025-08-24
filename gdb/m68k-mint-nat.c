@@ -234,9 +234,7 @@ mint_nat_target::xfer_partial (enum target_object object,
     }
 }
 
-void _initialize_mint_nat ();
-void
-_initialize_mint_nat ()
+INIT_GDB_FILE (m68kmint_nat)
 {
   /* Register the target.  */
   add_inf_child_target (&the_mint_nat_target);

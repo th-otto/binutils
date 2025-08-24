@@ -282,9 +282,7 @@ mint_init_abi (struct gdbarch_info info, struct gdbarch *gdbarch)
   tdep->struct_return = reg_struct_return;
 }
 
-void _initialize_mint_tdep ();
-void
-_initialize_mint_tdep ()
+INIT_GDB_FILE (m68kmint_tdep)
 {
   gdbarch_register_osabi (bfd_arch_m68k, 0, GDB_OSABI_MINT, mint_init_abi);
 }
